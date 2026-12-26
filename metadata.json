@@ -1,0 +1,6 @@
+{
+  "name": "Tarish Express | الطارش إكسبرس",
+  "description": "خدمات الكارليفت وتوصيل الطلبات والطرود السريعة في جميع إمارات دولة الإمارات العربية المتحدة — الطارش إكسبرس",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
