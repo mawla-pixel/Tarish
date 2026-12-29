@@ -99,7 +99,7 @@ export function buildWhatsAppLink(message?: string): string {
 }
 
 export function formatBookingWhatsAppMessage(input: BookingFormInput, reference?: string): string {
-  const serviceLabel = input.serviceType === 'carlift' ? 'كارليفت (نقل ركاب)' : 'توصيل طلبات وطرود';
+  const serviceLabel = input.serviceType === 'carlift' ? 'توصيل ركاب' : 'توصيل طلبات وطرود';
   const fromName = getEmirateNameById(input.fromEmirateId);
   const toName = getEmirateNameById(input.toEmirateId);
   const freqLabel = TRIP_FREQUENCY_LABELS[input.frequency];

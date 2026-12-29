@@ -1,5 +1,6 @@
-import { ArrowLeft, Instagram, MapPin, MessageCircle } from 'lucide-react';
-import { COMPANY_INFO, KEY_HIGHLIGHTS } from '../data/tarishData';
+import { useEffect, useRef, useState } from 'react';
+import { ArrowLeft, Instagram, MapPin, MessageCircle, Pause, Play } from 'lucide-react';
+import { COMPANY_INFO, KEY_HIGHLIGHTS, MEDIA_ASSETS } from '../data/tarishData';
 import { buildWhatsAppLink } from '../utils/booking';
 import { BrandMark } from './BrandMark';
 
@@ -8,35 +9,104 @@ interface HeroProps {
 }
 
 export function Hero({ onQuickBookCarlift }: HeroProps) {
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+  const [isVideoPlaying, setIsVideoPlaying] = useState(true);
+
+  useEffect(() => {
+    const videoEl = videoRef.current;
+    if (!videoEl) return;
+
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+
+    if (prefersReduced) {
+      videoEl.pause();
+      setIsVideoPlaying(false);
+      return;
+    }
+
+    const playPromise = videoEl.play();
+    if (playPromise && typeof playPromise.catch === 'function') {
+      playPromise.catch(() => {
+        setIsVideoPlaying(false);
+      });
+    }
+  }, []);
+
+  const toggleVideoPlayback = () => {
+    const videoEl = videoRef.current;
+    if (!videoEl) return;
+
+    if (videoEl.paused) {
+      const playPromise = videoEl.play();
+      if (playPromise && typeof playPromise.catch === 'function') {
+        playPromise
+          .then(() => setIsVideoPlaying(true))
+          .catch(() => setIsVideoPlaying(false));
+      } else {
+        setIsVideoPlaying(true);
+      }
+    } else {
+      videoEl.pause();
+      setIsVideoPlaying(false);
+    }
+  };
+
   return (
-    <section id="top" className="border-b border-line bg-canvas">
-      <div className="mx-auto max-w-6xl px-4 pb-12 pt-10 sm:px-6 lg:px-8 lg:pb-16 lg:pt-14">
+    <section id="top" className="relative overflow-hidden border-b border-ink/20 bg-ink text-surface">
+      {/* Full-bleed looping background video */}
+      <video
+        ref={videoRef}
+        src={MEDIA_ASSETS.heroVideo}
+        poster={MEDIA_ASSETS.heroFleet}
+        autoPlay
+        loop
+        muted
+        playsInline
+        preload="auto"
+        aria-hidden="true"
+        data-testid="hero-background-video"
+        className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center"
+      />
+
+      {/* Balanced directional dark scrim for high-contrast Arabic typography */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-l from-ink/90 via-ink/78 to-ink/60"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/90 via-transparent to-ink/45"
+      />
+
+      <div className="relative z-10 mx-auto max-w-6xl px-4 pb-12 pt-10 sm:px-6 lg:px-8 lg:pb-16 lg:pt-16">
         <div className="grid items-stretch gap-8 lg:grid-cols-12 lg:gap-10">
           <div className="flex flex-col justify-center lg:col-span-7">
-            <p className="mb-4 text-sm font-medium text-ink-muted">
+            <p className="mb-4 text-sm font-medium text-brand-gold-bright">
               {COMPANY_INFO.nameAr} · {COMPANY_INFO.nameEn} · دولة الإمارات العربية المتحدة
             </p>
 
             <h1
-              className="font-display font-extrabold leading-[1.18] tracking-tight text-ink"
+              className="font-display font-extrabold leading-[1.18] tracking-tight text-surface drop-shadow-sm"
               style={{
                 fontSize: 'clamp(2.25rem, 4.3vw, 3.6rem)',
                 textWrap: 'balance',
               }}
             >
-              كارليفت وتوصيل سريع في جميع إمارات الدولة
+              خدمات توصيل سريعة وموثوقة في جميع إمارات الدولة
             </h1>
 
-            <p className="mt-5 max-w-xl text-base leading-8 text-ink-secondary sm:text-lg">
-              نقل يومي وشهري للموظفين والطلبة والمشاوير الخاصة، وخدمة توصيل فوري للطلبات والطرود والمستندات من الباب للباب بين أبوظبي ودبي والشارقة وعجمان وأم القيوين ورأس الخيمة والفجيرة.
+            <p className="mt-5 max-w-xl text-base leading-8 text-neutral-100/95 sm:text-lg">
+              توصيل يومي وشهري للموظفين والطلبة والمشاوير الخاصة، وتوصيل فوري للطلبات والطرود والمستندات من الباب للباب بين أبوظبي ودبي والشارقة وعجمان وأم القيوين ورأس الخيمة والفجيرة.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-4">
               <a
-                href={buildWhatsAppLink('السلام عليكم الطارش إكسبرس، أرغب بحجز خدمة كارليفت أو توصيل.')}
+                href={buildWhatsAppLink('السلام عليكم الطارش إكسبرس، أرغب بحجز خدمة توصيل.')}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-12 shrink-0 items-center justify-center gap-2.5 whitespace-nowrap rounded-lg bg-whatsapp px-6 py-3 text-base font-bold text-surface transition-colors duration-150 hover:bg-whatsapp-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+                className="inline-flex min-h-12 shrink-0 items-center justify-center gap-2.5 whitespace-nowrap rounded-lg bg-whatsapp px-6 py-3 text-base font-bold text-surface shadow-sm transition-colors duration-150 hover:bg-whatsapp-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-gold-bright"
               >
                 <MessageCircle className="h-5 w-5" aria-hidden="true" />
                 <span>احجز عبر واتساب</span>
@@ -48,55 +118,68 @@ export function Hero({ onQuickBookCarlift }: HeroProps) {
               <button
                 type="button"
                 onClick={onQuickBookCarlift}
-                className="inline-flex min-h-12 shrink-0 items-center gap-2 whitespace-nowrap rounded-lg border border-ink/20 bg-surface px-5 py-3 text-sm font-bold text-ink transition-colors duration-150 hover:border-ink hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-gold-dark"
+                className="inline-flex min-h-12 shrink-0 items-center gap-2 whitespace-nowrap rounded-lg border border-white/30 bg-surface/95 px-5 py-3 text-sm font-bold text-ink transition-colors duration-150 hover:border-brand-gold-bright hover:bg-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-gold-bright"
               >
                 <span>إرسال طلب حجز</span>
                 <ArrowLeft className="h-4 w-4" aria-hidden="true" />
               </button>
             </div>
 
-            <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-line pt-5 text-sm text-ink-secondary">
-              <a
-                href={COMPANY_INFO.mapsUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 font-medium transition-colors hover:text-ink hover:underline hover:underline-offset-4"
+            <div className="mt-7 flex flex-wrap items-center justify-between gap-4 border-t border-white/20 pt-5 text-sm text-neutral-100">
+              <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+                <a
+                  href={COMPANY_INFO.mapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 font-medium transition-colors hover:text-brand-gold-bright hover:underline hover:underline-offset-4"
+                >
+                  <MapPin className="h-4 w-4 text-brand-gold-bright" aria-hidden="true" />
+                  <span>موقع الشركة على الخريطة</span>
+                </a>
+                <span aria-hidden="true" className="text-white/30">
+                  /
+                </span>
+                <a
+                  href={COMPANY_INFO.instagramUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 font-medium transition-colors hover:text-brand-gold-bright hover:underline hover:underline-offset-4"
+                >
+                  <Instagram className="h-4 w-4 text-surface" aria-hidden="true" />
+                  <span dir="ltr">{COMPANY_INFO.instagramHandle}</span>
+                </a>
+              </div>
+
+              <button
+                type="button"
+                onClick={toggleVideoPlayback}
+                aria-pressed={!isVideoPlaying}
+                aria-label={isVideoPlaying ? 'إيقاف فيديو الخلفية' : 'تشغيل فيديو الخلفية'}
+                className="inline-flex min-h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-white/25 bg-ink/55 px-3 py-1.5 text-xs font-semibold text-surface backdrop-blur-sm transition-colors hover:border-brand-gold-bright hover:bg-ink/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-gold-bright"
               >
-                <MapPin className="h-4 w-4 text-brand-gold-dark" aria-hidden="true" />
-                <span>موقع الشركة على الخريطة</span>
-              </a>
-              <span aria-hidden="true" className="text-line">
-                /
-              </span>
-              <a
-                href={COMPANY_INFO.instagramUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 font-medium transition-colors hover:text-ink hover:underline hover:underline-offset-4"
-              >
-                <Instagram className="h-4 w-4 text-ink" aria-hidden="true" />
-                <span dir="ltr">{COMPANY_INFO.instagramHandle}</span>
-              </a>
+                {isVideoPlaying ? (
+                  <>
+                    <Pause className="h-3.5 w-3.5 text-brand-gold-bright" aria-hidden="true" />
+                    <span>إيقاف الفيديو</span>
+                  </>
+                ) : (
+                  <>
+                    <Play className="h-3.5 w-3.5 text-brand-gold-bright" aria-hidden="true" />
+                    <span>تشغيل الفيديو</span>
+                  </>
+                )}
+              </button>
             </div>
           </div>
 
           <div className="lg:col-span-5">
-            <div className="relative flex h-full flex-col justify-between overflow-hidden rounded-2xl bg-ink p-6 text-surface sm:p-8">
-              <div
-                aria-hidden="true"
-                className="at-stripe-band pointer-events-none absolute -left-8 top-0 h-full w-28 text-brand-gold/18"
-              />
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute -right-12 -top-12 h-40 w-40 rounded-full border-[18px] border-brand-gold/10"
-              />
-
-              <div className="relative z-10 flex items-center justify-center rounded-xl bg-surface px-4 py-3 sm:px-6 sm:py-4">
+            <div className="flex h-full flex-col justify-between gap-6 rounded-2xl border border-white/15 bg-ink/60 p-6 backdrop-blur-md sm:p-7">
+              <div className="flex items-center justify-center rounded-xl bg-surface px-4 py-3 shadow-sm sm:px-6 sm:py-4">
                 <BrandMark variant="hero" />
               </div>
 
-              <div className="relative z-10 mt-6">
-                <div className="mb-3 flex items-center justify-between text-xs font-medium text-neutral-300">
+              <div>
+                <div className="mb-2.5 flex items-center justify-between text-xs font-medium text-neutral-100">
                   <span>شبكة خطوط الإمارات السبع</span>
                   <span dir="ltr" className="tabular-nums text-brand-gold-bright">
                     UAE 7 Emirates
@@ -106,7 +189,7 @@ export function Hero({ onQuickBookCarlift }: HeroProps) {
                 <svg
                   viewBox="0 0 360 120"
                   role="img"
-                  aria-label="رسم توضيحي لمسار الربط بين جميع إمارات دولة الإمارات السبع"
+                  aria-label="رسم توضيحي لمسار التوصيل بين جميع إمارات دولة الإمارات السبع"
                   className="h-auto w-full"
                 >
                   <path
@@ -153,13 +236,13 @@ export function Hero({ onQuickBookCarlift }: HeroProps) {
           </div>
         </div>
 
-        <div className="mt-10 grid grid-cols-2 divide-y divide-line rounded-xl border border-line bg-surface sm:grid-cols-4 sm:divide-x sm:divide-x-reverse sm:divide-y-0">
+        <div className="mt-10 grid grid-cols-2 divide-y divide-white/15 rounded-xl border border-white/15 bg-ink/70 backdrop-blur-md sm:grid-cols-4 sm:divide-x sm:divide-x-reverse sm:divide-y-0">
           {KEY_HIGHLIGHTS.map((item) => (
             <div key={item.label} className="px-5 py-5">
-              <p className="text-xs font-medium text-ink-muted">{item.label}</p>
+              <p className="text-xs font-medium text-neutral-300">{item.label}</p>
               <p
                 dir={item.value === COMPANY_INFO.whatsappDisplay ? 'ltr' : undefined}
-                className="mt-1.5 font-display text-base font-bold text-ink tabular-nums sm:text-lg"
+                className="mt-1.5 font-display text-base font-bold text-surface tabular-nums sm:text-lg"
                 style={item.value === COMPANY_INFO.whatsappDisplay ? { textAlign: 'right' } : undefined}
               >
                 {item.value}

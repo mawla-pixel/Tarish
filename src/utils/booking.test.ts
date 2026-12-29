@@ -86,4 +86,30 @@ test('createSavedBookingRecord creates complete summary with normalized phone an
   assert.ok(message.includes('الشارقة'));
   assert.ok(message.includes('أبوظبي'));
   assert.ok(message.includes('TE-23456'));
+  assert.ok(!/كارل?فت/.test(message));
 });
+
+test('user-facing data and booking messages never contain the removed carlift wording', async () => {
+  const { KEY_HIGHLIGHTS, MEDIA_GALLERY_ITEMS, UAE_EMIRATES } = await import('../data/tarishData');
+  const forbidden = /كارل?ي?فت|كار\s*لي?فت/;
+
+  const combinedText = [
+    ...KEY_HIGHLIGHTS.map((h) => `${h.label} ${h.value}`),
+    ...MEDIA_GALLERY_ITEMS.map((m) => `${m.title} ${m.caption} ${m.alt}`),
+    ...SERVICE_ITEMS.map((s) => `${s.title} ${s.summary} ${s.details} ${s.imageAlt} ${s.whatsappPrompt}`),
+    ...UAE_EMIRATES.map((e) => `${e.regionLabel} ${e.summary} ${e.deliveryScope}`),
+    formatBookingWhatsAppMessage({
+      serviceType: 'carlift',
+      frequency: 'monthly',
+      fromEmirateId: 'dubai',
+      toEmirateId: 'sharjah',
+      fullName: 'سارة علي',
+      phone: '0501601068',
+      pickupTime: '8:00 صباحاً',
+      notes: '',
+    }),
+  ].join('\n');
+
+  assert.equal(forbidden.test(combinedText), false);
+});
+

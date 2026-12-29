@@ -30,7 +30,7 @@ export function FloatingWhatsApp() {
       </a>
 
       <a
-        href={buildWhatsAppLink('السلام عليكم الطارش إكسبرس، أرغب بالاستفسار عن خدمات الكارليفت أو التوصيل.')}
+        href={buildWhatsAppLink('السلام عليكم الطارش إكسبرس، أرغب بالاستفسار عن خدمات التوصيل.')}
         target="_blank"
         rel="noopener noreferrer"
         aria-label={`تواصل واتساب مع الطارش إكسبرس على الرقم ${COMPANY_INFO.whatsappDisplay}`}

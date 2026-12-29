@@ -6,7 +6,8 @@ import { BrandMark } from './BrandMark';
 
 const NAV_LINKS = [
   { href: '#services', label: 'الخدمات' },
-  { href: '#emirates', label: 'تغطية الإمارات' },
+  { href: '#gallery', label: 'المعرض' },
+  { href: '#emirates', label: 'الإمارات' },
   { href: '#booking', label: 'احجز الآن' },
   { href: '#contact', label: 'تواصل معنا' },
 ] as const;
@@ -39,7 +40,7 @@ export function Header() {
 
         <div className="flex shrink-0 items-center gap-3">
           <a
-            href={buildWhatsAppLink('السلام عليكم، أرغب بالاستفسار عن خدمات الكارليفت والتوصيل.')}
+            href={buildWhatsAppLink('السلام عليكم، أرغب بالاستفسار عن خدمات التوصيل اليومي وتوصيل الطلبات.')}
             target="_blank"
             rel="noopener noreferrer"
             className="hidden shrink-0 items-center gap-2 whitespace-nowrap rounded-lg bg-ink px-4 py-2 text-sm font-semibold text-surface transition-colors duration-150 hover:bg-neutral-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-gold-dark sm:inline-flex"

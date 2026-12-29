@@ -31,7 +31,7 @@ export function EmiratesCoverage({ onBookFromEmirate }: EmiratesCoverageProps) {
             تغطية شاملة لجميع الإمارات السبع
           </h2>
           <p className="mt-3 text-base leading-7 text-ink-secondary">
-            اختر الإمارة للاطلاع على خطوط الكارليفت المتوفرة، نطاق توصيل الطلبات، وأبرز مناطق الاستلام والتسليم.
+            اختر الإمارة للاطلاع على خطوط التوصيل اليومي المتوفرة، ونطاق توصيل الطلبات، وأبرز مناطق الاستلام والتسليم.
           </p>
         </div>
 
@@ -197,7 +197,7 @@ export function EmiratesCoverage({ onBookFromEmirate }: EmiratesCoverageProps) {
               </p>
 
               <div className="mt-6 border-t border-line pt-5">
-                <h4 className="text-sm font-bold text-ink">أبرز خطوط الكارليفت</h4>
+                <h4 className="text-sm font-bold text-ink">أبرز خطوط التوصيل اليومي</h4>
                 <ul className="mt-2.5 grid gap-2 text-sm text-ink-secondary">
                   {activeEmirate.carliftCorridors.map((route) => (
                     <li key={route} className="flex items-center gap-2">
@@ -225,7 +225,7 @@ export function EmiratesCoverage({ onBookFromEmirate }: EmiratesCoverageProps) {
 
             <div className="mt-7 flex flex-col gap-3 sm:flex-row lg:flex-col">
               <a
-                href={buildWhatsAppLink(`السلام عليكم الطارش إكسبرس، أرغب بحجز خدمة كارليفت أو توصيل من/إلى إمارة ${activeEmirate.nameAr}.`)}
+                href={buildWhatsAppLink(`السلام عليكم الطارش إكسبرس، أرغب بحجز خدمة توصيل من/إلى إمارة ${activeEmirate.nameAr}.`)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-whatsapp px-5 py-2.5 text-sm font-bold text-surface transition-colors hover:bg-whatsapp-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"

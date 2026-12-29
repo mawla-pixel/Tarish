@@ -15,7 +15,7 @@ export function ContactFooter() {
               تواصل مع {COMPANY_INFO.nameAr}
             </h2>
             <p className="mt-3 text-base leading-7 text-ink-secondary">
-              متواجدون للرد على استفسارات الكارليفت وحجوزات التوصيل عبر واتساب، كما يمكنك زيارة موقعنا أو متابعة حسابنا على إنستغرام.
+              متواجدون للرد على جميع استفسارات وحجوزات التوصيل عبر واتساب، كما يمكنك زيارة موقعنا أو متابعة حسابنا على إنستغرام.
             </p>
           </div>
 
@@ -86,13 +86,16 @@ export function ContactFooter() {
           <div className="flex flex-col items-start gap-3">
             <BrandMark variant="footer" />
             <p className="text-sm text-ink-muted">
-              خدمات الكارليفت وتوصيل الطلبات في جميع إمارات دولة الإمارات العربية المتحدة.
+              خدمات توصيل الركاب والطلبات في جميع إمارات دولة الإمارات العربية المتحدة.
             </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-x-6 gap-y-3 text-sm font-medium text-ink-secondary">
             <a href="#services" className="hover:text-ink">
               الخدمات
+            </a>
+            <a href="#gallery" className="hover:text-ink">
+              المعرض
             </a>
             <a href="#emirates" className="hover:text-ink">
               الإمارات

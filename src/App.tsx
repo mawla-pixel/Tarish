@@ -5,6 +5,7 @@ import { EmiratesCoverage } from './components/EmiratesCoverage';
 import { FloatingWhatsApp } from './components/FloatingWhatsApp';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
+import { MediaShowcase } from './components/MediaShowcase';
 import { ServicesSection } from './components/ServicesSection';
 import { BookingServiceType } from './data/tarishData';
 
@@ -35,6 +36,7 @@ export default function App() {
       <main>
         <Hero onQuickBookCarlift={() => handleSelectServiceForBooking('carlift')} />
         <ServicesSection onSelectServiceForBooking={handleSelectServiceForBooking} />
+        <MediaShowcase />
         <EmiratesCoverage onBookFromEmirate={handleBookFromEmirate} />
         <BookingSection
           preferredServiceType={preferredServiceType}

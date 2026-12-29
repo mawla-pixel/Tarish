@@ -122,7 +122,7 @@ export function BookingSection({
             <div className="mt-8 space-y-4 border-t border-line pt-6 text-sm text-ink-secondary">
               <div>
                 <h3 className="font-display text-base font-bold text-ink">1. اختر نوع الخدمة والمسار</h3>
-                <p className="mt-1 leading-6">حدد ما إذا كنت ترغب بكارليفت أو توصيل سريع مع إمارة الانطلاق وإمارة الوصول.</p>
+                <p className="mt-1 leading-6">حدد ما إذا كنت ترغب بخدمة توصيل ركاب أو توصيل طلبات وطرود مع اختيار إمارة الانطلاق وإمارة الوصول.</p>
               </div>
               <div>
                 <h3 className="font-display text-base font-bold text-ink">2. تأكيد سريع للتسعيرة والموعد</h3>
@@ -141,7 +141,7 @@ export function BookingSection({
                           {item.fromEmirateName} ← {item.toEmirateName}
                         </p>
                         <p className="text-xs text-ink-muted">
-                          {item.serviceType === 'carlift' ? 'كارليفت' : 'توصيل سريع'} ·{' '}
+                          {item.serviceType === 'carlift' ? 'توصيل ركاب' : 'توصيل طلبات'} ·{' '}
                           <span dir="ltr" className="tabular-nums">
                             {item.reference}
                           </span>
@@ -185,7 +185,7 @@ export function BookingSection({
                     <div>
                       <dt className="text-xs text-ink-muted">الخدمة</dt>
                       <dd className="mt-1 font-bold text-ink">
-                        {submittedRecord.serviceType === 'carlift' ? 'كارليفت (نقل ركاب)' : 'توصيل طلبات وطرود'}
+                        {submittedRecord.serviceType === 'carlift' ? 'توصيل ركاب' : 'توصيل طلبات وطرود'}
                       </dd>
                     </div>
                     <div>
@@ -266,7 +266,7 @@ export function BookingSection({
                             : 'text-ink-secondary hover:text-ink'
                         }`}
                       >
-                        كارليفت (نقل ركاب)
+                        توصيل ركاب
                       </button>
                       <button
                         type="button"
