@@ -18,6 +18,7 @@ export const MEDIA_ASSETS = {
   documentHandoff: '/src/assets/images/courier_document_handoff_1798537661961.jpg',
   airportTransfer: '/src/assets/images/airport_transfer_dusk_1798537662467.jpg',
   heroVideo: '/assets/hero-bg.mp4',
+  heroVideoPoster: '/assets/hero-poster.jpg',
 } as const;
 
 export type ServiceCategory = 'all' | 'carlift' | 'delivery';

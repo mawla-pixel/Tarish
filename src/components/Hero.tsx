@@ -16,6 +16,9 @@ export function Hero({ onQuickBookCarlift }: HeroProps) {
     const videoEl = videoRef.current;
     if (!videoEl) return;
 
+    videoEl.defaultMuted = true;
+    videoEl.muted = true;
+
     const prefersReduced =
       typeof window !== 'undefined' &&
       window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
@@ -55,11 +58,11 @@ export function Hero({ onQuickBookCarlift }: HeroProps) {
 
   return (
     <section id="top" className="relative overflow-hidden border-b border-ink/20 bg-ink text-surface">
-      {/* Full-bleed looping background video */}
+      {/* Full-bleed looping live-action Dubai traffic & highway video */}
       <video
         ref={videoRef}
         src={MEDIA_ASSETS.heroVideo}
-        poster={MEDIA_ASSETS.heroFleet}
+        poster={MEDIA_ASSETS.heroVideoPoster}
         autoPlay
         loop
         muted
@@ -70,14 +73,14 @@ export function Hero({ onQuickBookCarlift }: HeroProps) {
         className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center"
       />
 
-      {/* Balanced directional dark scrim for high-contrast Arabic typography */}
+      {/* Measured directional scrim: crisp Arabic contrast while keeping moving video vivid */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-gradient-to-l from-ink/90 via-ink/78 to-ink/60"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-l from-ink/84 via-ink/56 to-ink/28"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/90 via-transparent to-ink/45"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/78 via-transparent to-ink/30"
       />
 
       <div className="relative z-10 mx-auto max-w-6xl px-4 pb-12 pt-10 sm:px-6 lg:px-8 lg:pb-16 lg:pt-16">
@@ -173,7 +176,7 @@ export function Hero({ onQuickBookCarlift }: HeroProps) {
           </div>
 
           <div className="lg:col-span-5">
-            <div className="flex h-full flex-col justify-between gap-6 rounded-2xl border border-white/15 bg-ink/60 p-6 backdrop-blur-md sm:p-7">
+            <div className="flex h-full flex-col justify-between gap-6 rounded-2xl border border-white/15 bg-ink/48 p-6 backdrop-blur-sm sm:p-7">
               <div className="flex items-center justify-center rounded-xl bg-surface px-4 py-3 shadow-sm sm:px-6 sm:py-4">
                 <BrandMark variant="hero" />
               </div>

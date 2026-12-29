@@ -6,8 +6,6 @@ import { BrandMark } from './BrandMark';
 
 const NAV_LINKS = [
   { href: '#services', label: 'الخدمات' },
-  { href: '#gallery', label: 'المعرض' },
-  { href: '#emirates', label: 'الإمارات' },
   { href: '#booking', label: 'احجز الآن' },
   { href: '#contact', label: 'تواصل معنا' },
 ] as const;
